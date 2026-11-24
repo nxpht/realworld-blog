@@ -1,4 +1,4 @@
-import type { Article, ArticlesResponse } from "./types";
+import type { Article, ArticleResponse, ArticlesResponse } from "./types";
 export const ARTICLES_PER_PAGE = 3;
 export async function getArticles(page: number): Promise<ArticlesResponse> {
   const offset = (page - 1) * ARTICLES_PER_PAGE;
@@ -16,6 +16,6 @@ export async function getArticle(slug: string): Promise<Article> {
   if (!res.ok) {
     throw new Error(res.status === 404 ? "Article not found" : `Request failed: ${res.status}`);
   }
-  const data = await res.json();
+  const data: ArticleResponse = await res.json();
   return data.article;
 }
