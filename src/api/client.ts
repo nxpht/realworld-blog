@@ -1,6 +1,6 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
-export async function request<T>(path: string): Promise<T> {
-  const res = await fetch(`${BASE_URL}${path}`);
+export async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const res = await fetch(`${BASE_URL}${path}`, { signal });
   if (!res.ok) {
     throw new Error(getErrorMessage(res.status));
   }

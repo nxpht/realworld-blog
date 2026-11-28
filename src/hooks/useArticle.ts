@@ -6,19 +6,29 @@ export function useArticle(slug: string) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
+    const controller = new AbortController();
+    const signal = controller.signal;
     const fetchArticle = async () => {
       setLoading(true);
       setError(null);
       try {
-        const data: Article = await getArticle(slug);
+        const data: Article = await getArticle(slug, signal);
         setArticle(data);
       } catch (err) {
+        if (signal.aborted) {
+          return;
+        }
         setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {
-        setLoading(false);
+        if (!signal.aborted) {
+          setLoading(false);
+        }
       }
     };
     fetchArticle();
+    return () => {
+      controller.abort();
+    };
   }, [slug]);
   return { article, loading, error };
 }

@@ -8,20 +8,31 @@ export function useArticles(page: number) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const signal = controller.signal;
     const fetchArticles = async () => {
       setLoading(true);
       setError(null);
       try {
-        const data = await getArticles(page);
+        const data = await getArticles(page, signal);
         setArticles(data.articles);
         setArticlesCount(data.articlesCount);
       } catch (err) {
+        if (signal.aborted) {
+          return;
+        }
         setError(err instanceof Error ? err.message : "Something went wrong");
       } finally {
-        setLoading(false);
+        if (!signal.aborted) {
+          setLoading(false);
+        }
       }
     };
     fetchArticles();
+
+    return () => {
+      controller.abort();
+    };
   }, [page]);
   return { articles, articlesCount, loading, error };
 }
