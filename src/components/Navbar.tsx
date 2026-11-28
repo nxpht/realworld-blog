@@ -4,12 +4,12 @@ function Navbar() {
   return (
     <nav className="py-2 border-b border-black/10">
       <Container className="flex justify-between items-center">
-        <Link to="/" className="font-bold text-2xl text-brand">
+        <Link to="/articles" className="font-bold text-2xl text-brand">
           RealWorld Blog
         </Link>
         <ul className="flex gap-3">
           <li>
-            <NavLink to="/">Home</NavLink>
+            <NavLink to="/articles">Home</NavLink>
           </li>
           <li>
             {" "}

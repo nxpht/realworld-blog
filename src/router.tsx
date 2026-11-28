@@ -1,7 +1,8 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import ArticlePage from "./pages/ArticlePage";
+import ErrorPage from "./pages/ErrorPage";
 
 const router = createBrowserRouter([
   {
@@ -10,17 +11,22 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Home />,
+        element: <Navigate to="/articles" replace />,
       },
       {
-        path: "articles",
+        path: "/articles",
         element: <Home />,
       },
       {
         path: "articles/:slug",
         element: <ArticlePage />,
       },
+      {
+        path: "*",
+        element: <ErrorPage />,
+      },
     ],
+    errorElement: <ErrorPage />,
   },
 ]);
 
