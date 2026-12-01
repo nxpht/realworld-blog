@@ -3,6 +3,10 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import ArticlePage from "./pages/ArticlePage";
 import ErrorPage from "./pages/ErrorPage";
+import Signup from "./pages/Signup";
+import Signin from "./pages/Signin";
+import Settings from "./pages/Settings";
+import Profile from "./pages/Profile";
 
 const router = createBrowserRouter([
   {
@@ -14,12 +18,28 @@ const router = createBrowserRouter([
         element: <Navigate to="/articles" replace />,
       },
       {
-        path: "/articles",
+        path: "articles",
         element: <Home />,
       },
       {
         path: "articles/:slug",
         element: <ArticlePage />,
+      },
+      {
+        path: "sign-up",
+        element: <Signup />,
+      },
+      {
+        path: "sign-in",
+        element: <Signin />,
+      },
+      {
+        path: "settings",
+        element: <Settings />,
+      },
+      {
+        path: "profile",
+        element: <Profile />,
       },
       {
         path: "*",

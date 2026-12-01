@@ -11,8 +11,12 @@ function Navbar() {
           <li>
             <NavLink to="/articles">Home</NavLink>
           </li>
-          <li>{/* <NavLink to="/login">Sign In</NavLink>н */}</li>
-          <li>{/* <NavLink to="/signup">Sign Up</NavLink> */}</li>
+          <li>
+            <NavLink to="/sign-in">Sign In</NavLink>
+          </li>
+          <li>
+            <NavLink to="/sign-up">Sign Up</NavLink>
+          </li>
         </ul>
       </Container>
     </nav>
