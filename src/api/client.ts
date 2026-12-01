@@ -1,8 +1,17 @@
 const BASE_URL = import.meta.env.VITE_API_URL;
+
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
 export async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, { signal });
   if (!res.ok) {
-    throw new Error(getErrorMessage(res.status));
+    throw new ApiError(getErrorMessage(res.status), res.status);
   }
   return res.json();
 }
