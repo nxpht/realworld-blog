@@ -8,7 +8,7 @@ import { ARTICLES_PER_PAGE } from "../api/articles";
 
 function Home() {
   const [currentPage, setCurrentPage] = useState(1);
-  const { articles, articlesCount, loading, error } = useArticles(currentPage);
+  const { articles, articlesCount, loading, error, isUpdating } = useArticles(currentPage);
   const totalPages = Math.ceil(articlesCount / ARTICLES_PER_PAGE);
 
   return (
@@ -16,7 +16,7 @@ function Home() {
       <Banner />
       <section>
         <Container className="">
-          <div className="flex flex-col gap-4 my-5">
+          <div className={`flex flex-col gap-4 my-5 ${isUpdating ? "opacity-50" : ""}`}>
             {error && <p>{error}</p>}
             {loading ? (
               <p>Loading...</p>
@@ -31,7 +31,7 @@ function Home() {
                 count={totalPages}
                 page={currentPage}
                 onChange={(_event, page) => setCurrentPage(page)}
-                disabled={loading}
+                disabled={loading || isUpdating}
                 variant="outlined"
                 shape="rounded"
                 hidePrevButton
