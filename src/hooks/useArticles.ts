@@ -14,7 +14,6 @@ export function useArticles(page: number) {
     error: error?.message,
   };
 }
-
 // const [articles, setArticles] = useState<Article[]>([]);
 // const [articlesCount, setArticlesCount] = useState(0);
 // const [loading, setLoading] = useState(true);
@@ -24,7 +23,7 @@ export function useArticles(page: number) {
 //   const controller = new AbortController();
 //   const signal = controller.signal;
 //   const fetchArticles = async () => {
-//     setLoading(true);
+// setLoading(true);
 //     setError(null);
 //     try {
 //       const data = await getArticles(page, signal);
