@@ -30,8 +30,15 @@
     line-height: 24px;
     color: #aaaaaa;
   }
+  input {
+    outline: none;
+  }
 }
 
 @utility tag {
   @apply border border-muted rounded-lg text-muted px-2 py-1 text-sm;
+}
+
+@utility input {
+  @apply border border-muted rounded-lg px-6 py-4 text-base focus:border-brand;
 }
