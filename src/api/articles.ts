@@ -12,3 +12,5 @@ export async function getArticle(slug: string, signal?: AbortSignal): Promise<Ar
   const data = await request<ArticleResponse>(`/articles/${slug}`, { signal });
   return data.article;
 }
+
+// test
