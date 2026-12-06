@@ -7,14 +7,19 @@ import AuthorMeta from "../components/AuthorMeta";
 import { useArticle } from "../hooks/useArticle";
 function ArticlePage() {
   const { slug } = useParams();
-  const { article, loading, error } = useArticle(slug!);
+  const { article, loading, error, isRefreshing } = useArticle(slug!);
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
-  if (!article) return null;
+  if (!article) return <p>{error}</p>;
   return (
     <>
       <section className="bg-heading py-10 text-white mt-[118px]">
         <Container className="">
+          {error && (
+            <p className="mb-3 rounded bg-yellow-100 px-3 py-1 text-sm text-yellow-800">
+              failed to update showing old version
+            </p>
+          )}
+          {isRefreshing && <p className="mb-3 text-sm text-white/70">updating...</p>}
           <h1 className="text-5xl mb-5">{article.title}</h1>
           <AuthorMeta author={article.author} date={article.createdAt} variant="dark" />
         </Container>

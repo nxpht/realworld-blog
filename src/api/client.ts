@@ -1,4 +1,6 @@
+import { useAuthStore } from "../store/authStore";
 const BASE_URL = import.meta.env.VITE_API_URL;
+export type FieldErrors = Record<string, string[]>;
 
 export class ApiError extends Error {
   status: number;
@@ -10,7 +12,6 @@ export class ApiError extends Error {
     this.errors = errors;
   }
 }
-type FieldErrors = Record<string, string[]>;
 
 type RequestOptions = {
   method?: "POST" | "GET" | "PUT";
@@ -18,10 +19,14 @@ type RequestOptions = {
   signal?: AbortSignal;
 };
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const token: string | null = useAuthStore.getState().token;
   const { method = "GET", body, signal } = options;
+  const headers: Record<string, string> = {};
+  if (body) headers["Content-Type"] = "application/json";
+  if (token) headers["Authorization"] = `Token ${token}`;
   const res = await fetch(`${BASE_URL}${path}`, {
     method,
-    headers: body ? { "Content-Type": "application/json" } : undefined,
+    headers: headers,
     body: body ? JSON.stringify(body) : undefined,
     signal,
   });
