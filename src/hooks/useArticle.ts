@@ -11,3 +11,5 @@ export function useArticle(slug: string) {
     error: error?.message,
   };
 }
+
+// применить key factory
