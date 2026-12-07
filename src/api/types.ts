@@ -50,3 +50,15 @@ export type ArticleResponse = {
 export type TagsResponse = {
   tags: string[];
 };
+
+export type User = {
+  email: string;
+  username: string;
+  token: string;
+  bio: string | null;
+  image: string | null;
+};
+
+export type UserResponse = {
+  user: User;
+};
