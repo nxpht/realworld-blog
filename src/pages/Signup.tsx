@@ -1,39 +1,93 @@
+import type { RegisterData } from "../api/auth";
+import { useForm, type SubmitHandler } from "react-hook-form";
+type FormValues = RegisterData & {
+  repeatPassword: string;
+  agreeTerms: boolean;
+};
 function Signup() {
+  const {
+    register,
+    handleSubmit,
+    getValues,
+    formState: { errors },
+  } = useForm<FormValues>({});
+  const onSubmit: SubmitHandler<FormValues> = (data) => {
+    console.log(data);
+  };
   return (
     <section className="flex-1 flex flex-col justify-center items-center">
       <h1 className="text-5xl text-heading">Sign Up</h1>
-      <form className="mt-4 max-w-[500px] w-full flex flex-col gap-2">
+      <form
+        className="mt-4 max-w-[500px] w-full flex flex-col gap-2 "
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
         <input
           type="text"
           placeholder="Username"
-          name="username"
           className="input"
           autoComplete="username"
+          {...register("username", {
+            required: "Username is required",
+            minLength: { value: 3, message: "Username must be at least 3 characters" },
+            maxLength: { value: 20, message: "Username must be at most 20 characters" },
+          })}
         />
+        {errors.username && (
+          <p className="text-red-500 text-sm mt-1 pl-1">{errors.username.message}</p>
+        )}
         <input
           type="email"
           placeholder="Email address"
-          name="email"
           className="input"
           autoComplete="email"
+          {...register("email", {
+            required: "Email is required",
+            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Please enter valid email" },
+          })}
         />
+        {errors.email && <p className="text-red-500 text-sm mt-1 pl-1">{errors.email.message}</p>}
+
         <input
           type="password"
           placeholder="Password"
-          name="password"
           className="input"
           autoComplete="new-password"
+          {...register("password", {
+            required: "Password is required",
+            minLength: { value: 6, message: "Password must be at least 6 characters" },
+            maxLength: { value: 40, message: "Password must be at most 40 characters" },
+          })}
         />
+        {errors.password && (
+          <p className="text-red-500 text-sm mt-1 pl-1">{errors.password.message}</p>
+        )}
         <input
           type="password"
           placeholder="Repeat Password"
-          name="repeatPassword"
           className="input"
           autoComplete="new-password"
+          {...register("repeatPassword", {
+            required: "You must repeat your password",
+            validate: (value) =>
+              value === getValues("password") ? true : "Passwords do not match",
+          })}
         />
+        {errors.repeatPassword && (
+          <p className="text-red-500 text-sm mt-1 pl-1">{errors.repeatPassword.message}</p>
+        )}
         <label className="flex items-center gap-2 text-base text-heading ">
-          <input type="checkbox" name="agree" />I agree to the processing of my personal information
+          <input
+            type="checkbox"
+            {...register("agreeTerms", {
+              required: "You must check the box",
+            })}
+          />
+          I agree to the processing of my personal information
         </label>
+        {errors.agreeTerms && (
+          <p className="text-red-500 text-sm mt-1 pl-1">{errors.agreeTerms.message}</p>
+        )}
         <button
           type="submit"
           className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer"
