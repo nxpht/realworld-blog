@@ -1,5 +1,7 @@
 import type { RegisterData } from "../api/auth";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { useRegister } from "../hooks/useRegister";
+import { useNavigate } from "react-router";
 type FormValues = RegisterData & {
   repeatPassword: string;
   agreeTerms: boolean;
@@ -11,8 +13,11 @@ function Signup() {
     getValues,
     formState: { errors },
   } = useForm<FormValues>({});
+  const mutation = useRegister();
+  const navigate = useNavigate();
   const onSubmit: SubmitHandler<FormValues> = (data) => {
-    console.log(data);
+    const { username, email, password } = data;
+    mutation.mutate({ username, email, password }, { onSuccess: () => navigate("/articles") });
   };
   return (
     <section className="flex-1 flex flex-col justify-center items-center">
@@ -90,9 +95,10 @@ function Signup() {
         )}
         <button
           type="submit"
-          className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer"
+          className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={mutation.isPending}
         >
-          Sign Up
+          {mutation.isPending ? "Signing up..." : "Sign Up"}
         </button>
       </form>
     </section>
