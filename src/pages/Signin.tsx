@@ -55,7 +55,7 @@ function Signin() {
         {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
         <button
           type="submit"
-          className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer"
+          className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={mutation.isPending}
         >
           {mutation.isPending ? "Signing in..." : "Sign In"}
