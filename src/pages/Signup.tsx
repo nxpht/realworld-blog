@@ -1,4 +1,4 @@
-import type { RegisterData } from "../api/auth";
+import { type RegisterData } from "../api/auth";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRegister } from "../hooks/useRegister";
 import { useNavigate } from "react-router";
@@ -25,7 +25,6 @@ function Signup() {
         onSuccess: () => navigate("/articles"),
         onError: (error) => {
           const message = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
-          console.log(message);
           if (message?.includes("users.username")) {
             setError("username", { type: "server", message: "Username is already taken" });
           } else if (message?.includes("users.email")) {
