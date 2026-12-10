@@ -2,6 +2,7 @@ import type { RegisterData } from "../api/auth";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRegister } from "../hooks/useRegister";
 import { useNavigate } from "react-router";
+import { ApiError } from "../api/client";
 type FormValues = RegisterData & {
   repeatPassword: string;
   agreeTerms: boolean;
@@ -11,13 +12,30 @@ function Signup() {
     register,
     handleSubmit,
     getValues,
+    setError,
     formState: { errors },
   } = useForm<FormValues>({});
   const mutation = useRegister();
   const navigate = useNavigate();
   const onSubmit: SubmitHandler<FormValues> = (data) => {
     const { username, email, password } = data;
-    mutation.mutate({ username, email, password }, { onSuccess: () => navigate("/articles") });
+    mutation.mutate(
+      { username, email, password },
+      {
+        onSuccess: () => navigate("/articles"),
+        onError: (error) => {
+          const message = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
+          console.log(message);
+          if (message?.includes("users.username")) {
+            setError("username", { type: "server", message: "Username is already taken" });
+          } else if (message?.includes("users.email")) {
+            setError("email", { type: "server", message: "Email is already taken" });
+          } else {
+            setError("root", { message: error.message });
+          }
+        },
+      },
+    );
   };
   return (
     <section className="flex-1 flex flex-col justify-center items-center">
@@ -93,6 +111,8 @@ function Signup() {
         {errors.agreeTerms && (
           <p className="text-red-500 text-sm mt-1 pl-1">{errors.agreeTerms.message}</p>
         )}
+
+        {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
         <button
           type="submit"
           className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
