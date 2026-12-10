@@ -14,8 +14,8 @@ function Signin() {
   const onSubmit: SubmitHandler<LoginData> = (data) => {
     mutation.mutate(data, {
       onSuccess: () => navigate("/articles"),
-      onError: () => {
-        setError("root", { message: "Invalid credentials" });
+      onError: (error) => {
+        setError("root", { message: error.message });
       },
     });
   };

@@ -41,6 +41,8 @@ function getErrorMessage(status: number): string {
   switch (status) {
     case 404:
       return "Not found.";
+    case 401:
+      return "Invalid credentials.";
     case 429:
       return "Too many requests. Please wait a little bit and try again.";
     default:
