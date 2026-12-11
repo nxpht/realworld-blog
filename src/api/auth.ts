@@ -22,3 +22,7 @@ export async function login(data: LoginData): Promise<User> {
   });
   return res.user;
 }
+export async function getCurrentUser(signal?: AbortSignal): Promise<User> {
+  const res = await request<UserResponse>("/user", { signal });
+  return res.user;
+}
