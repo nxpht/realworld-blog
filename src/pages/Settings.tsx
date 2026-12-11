@@ -4,6 +4,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { useLogout } from "../hooks/useLogout";
 import { useUpdateUser } from "../hooks/useUpdateUser";
 import { useNavigate } from "react-router";
+import { ApiError } from "../api/client";
 type SettingsFormValues = {
   username: string;
   email: string;
@@ -45,7 +46,14 @@ function SettingsForm({ user }: SettingsFormProps) {
     mutation.mutate(updates, {
       onSuccess: () => navigate("/articles"),
       onError: (error) => {
-        setError("root", { message: error.message });
+        const serverMessage = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
+        if (serverMessage?.includes("users.username")) {
+          setError("username", { type: "server", message: "Username is already taken" });
+        } else if (serverMessage?.includes("users.email")) {
+          setError("email", { type: "server", message: "Email is already taken" });
+        } else {
+          setError("root", { message: error.message });
+        }
       },
     });
   };

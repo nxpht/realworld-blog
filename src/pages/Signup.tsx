@@ -24,10 +24,10 @@ function Signup() {
       {
         onSuccess: () => navigate("/articles"),
         onError: (error) => {
-          const message = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
-          if (message?.includes("users.username")) {
+          const serverMessage = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
+          if (serverMessage?.includes("users.username")) {
             setError("username", { type: "server", message: "Username is already taken" });
-          } else if (message?.includes("users.email")) {
+          } else if (serverMessage?.includes("users.email")) {
             setError("email", { type: "server", message: "Email is already taken" });
           } else {
             setError("root", { message: error.message });
