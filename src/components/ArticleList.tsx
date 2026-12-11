@@ -11,11 +11,11 @@ function ArticleList({ filters }: ArticleListProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const { articles, articlesCount, loading, error, isUpdating } = useArticles(currentPage, filters);
   const totalPages = Math.ceil(articlesCount / ARTICLES_PER_PAGE);
-
   return (
     <>
       <div className={`flex flex-col gap-4 my-5 ${isUpdating ? "opacity-50" : ""}`}>
         {error && <p>{error}</p>}
+        {articles.length === 0 && !error && !loading && <p>No articles... yet</p>}
         {loading ? (
           <p>Loading...</p>
         ) : (
