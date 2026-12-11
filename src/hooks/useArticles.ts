@@ -1,9 +1,9 @@
-import { getArticles } from "../api/articles";
+import { getArticles, type ArticlesFilter } from "../api/articles";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-export function useArticles(page: number) {
+export function useArticles(page: number, filters: ArticlesFilter = {}) {
   const { data, isPending, isPlaceholderData, error } = useQuery({
-    queryKey: ["articles", page],
-    queryFn: ({ signal }) => getArticles(page, signal),
+    queryKey: ["articles", page, filters],
+    queryFn: ({ signal }) => getArticles(page, signal, filters),
     placeholderData: keepPreviousData,
   });
   return {
