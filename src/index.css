@@ -5,6 +5,7 @@
   --color-brand: #61bb61;
   --color-muted: #aaaaaa;
   --color-heading: #333333;
+  --color-danger: #b85c5c;
 }
 
 @layer base {
@@ -30,7 +31,8 @@
     line-height: 24px;
     color: #aaaaaa;
   }
-  input {
+  input,
+  textarea {
     outline: none;
   }
 }

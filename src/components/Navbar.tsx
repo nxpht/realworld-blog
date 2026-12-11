@@ -3,11 +3,9 @@ import Container from "./Container";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import PersonIcon from "@mui/icons-material/Person";
 import SettingsIcon from "@mui/icons-material/Settings";
-import { useLogout } from "../hooks/useLogout";
 
 function Navbar() {
   const { user, loading } = useCurrentUser();
-  const handleLogout = useLogout();
   return (
     <nav className="py-2 border-b border-black/10">
       <Container className="flex justify-between items-center">
@@ -30,11 +28,6 @@ function Navbar() {
                   <PersonIcon fontSize="small" className="text-brand" />
                   {user.username}
                 </NavLink>
-              </li>
-              <li>
-                <button type="button" className="cursor-pointer" onClick={handleLogout}>
-                  Log Out
-                </button>
               </li>
             </>
           ) : (
