@@ -7,6 +7,7 @@ import Signup from "./pages/Signup";
 import Signin from "./pages/Signin";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
+import PrivateRoute from "./components/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -34,13 +35,19 @@ const router = createBrowserRouter([
         element: <Signin />,
       },
       {
-        path: "settings",
-        element: <Settings />,
+        element: <PrivateRoute />,
+        children: [
+          {
+            path: "settings",
+            element: <Settings />,
+          },
+          {
+            path: "profile",
+            element: <Profile />,
+          },
+        ],
       },
-      {
-        path: "profile",
-        element: <Profile />,
-      },
+
       {
         path: "*",
         element: <ErrorPage />,
