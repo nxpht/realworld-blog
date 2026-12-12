@@ -38,7 +38,7 @@ function ArticlePage() {
         </div>
         <div className="flex gap-2 justify-center">
           <AuthorMeta author={article.author} date={article.createdAt} variant="light" />
-          <ArticleActions />
+          <ArticleActions article={article} />
         </div>
       </Container>
     </>
