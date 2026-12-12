@@ -27,3 +27,29 @@ export async function getArticle(slug: string, signal?: AbortSignal): Promise<Ar
   const data = await request<ArticleResponse>(`/articles/${slug}`, { signal });
   return data.article;
 }
+
+export type ArticleData = {
+  title: string;
+  description: string;
+  body: string;
+  tagList: string[];
+};
+export async function createArticle(data: ArticleData): Promise<Article> {
+  const res = await request<ArticleResponse>("/articles", {
+    method: "POST",
+    body: { article: data },
+  });
+  return res.article;
+}
+
+export async function updateArticle(data: ArticleData, slug: string): Promise<Article> {
+  const res = await request<ArticleResponse>(`/articles/${slug}`, {
+    method: "PUT",
+    body: { article: data },
+  });
+  return res.article;
+}
+
+export async function deleteArticle(slug: string): Promise<void> {
+  await request<void>(`/articles/${slug}`, { method: "DELETE" });
+}

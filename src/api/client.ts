@@ -14,7 +14,7 @@ export class ApiError extends Error {
 }
 
 type RequestOptions = {
-  method?: "POST" | "GET" | "PUT";
+  method?: "POST" | "GET" | "PUT" | "DELETE";
   body?: unknown;
   signal?: AbortSignal;
 };
@@ -34,7 +34,8 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     const data: { errors?: FieldErrors } | null = await res.json().catch(() => null);
     throw new ApiError(getErrorMessage(res.status), res.status, data?.errors);
   }
-  return res.json();
+  const text = await res.text();
+  return text ? JSON.parse(text) : (undefined as T);
 }
 
 function getErrorMessage(status: number): string {
