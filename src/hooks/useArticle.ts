@@ -1,8 +1,9 @@
 import { getArticle } from "../api/articles";
 import { useQuery } from "@tanstack/react-query";
+import { articleKeys } from "../api/queryKeys";
 export function useArticle(slug: string) {
   const { data, isPending, isFetching, error } = useQuery({
-    queryKey: ["article", slug],
+    queryKey: articleKeys.detail(slug),
     queryFn: ({ signal }) => getArticle(slug, signal),
   });
   return {
@@ -12,5 +13,3 @@ export function useArticle(slug: string) {
     error: error?.message,
   };
 }
-
-// применить key factory
