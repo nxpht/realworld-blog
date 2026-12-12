@@ -8,6 +8,8 @@ import Signin from "./pages/Signin";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import PrivateRoute from "./components/PrivateRoute";
+import NewArticle from "./pages/NewArticle";
+import EditArticle from "./pages/EditArticle";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +46,14 @@ const router = createBrowserRouter([
           {
             path: "profile",
             element: <Profile />,
+          },
+          {
+            path: "new-article",
+            element: <NewArticle />,
+          },
+          {
+            path: "articles/:slug/edit",
+            element: <EditArticle />,
           },
         ],
       },

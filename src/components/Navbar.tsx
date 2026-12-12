@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router";
 import Container from "./Container";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import PersonIcon from "@mui/icons-material/Person";
+import EditIcon from "@mui/icons-material/Edit";
 import SettingsIcon from "@mui/icons-material/Settings";
 
 function Navbar() {
@@ -18,6 +19,11 @@ function Navbar() {
           </li>
           {loading ? null : user ? (
             <>
+              <li>
+                <NavLink to="/new-article" className="flex items-center gap-1">
+                  <EditIcon fontSize="small" className="text-brand" /> New Post
+                </NavLink>
+              </li>
               <li>
                 <NavLink to="/settings" className="flex items-center gap-1">
                   <SettingsIcon fontSize="small" className="text-brand" /> Settings
