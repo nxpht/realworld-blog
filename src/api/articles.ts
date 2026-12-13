@@ -53,3 +53,12 @@ export async function updateArticle(data: ArticleData, slug: string): Promise<Ar
 export async function deleteArticle(slug: string): Promise<void> {
   await request<void>(`/articles/${slug}`, { method: "DELETE" });
 }
+
+export async function favoriteArticle(slug: string): Promise<Article> {
+  const data = await request<ArticleResponse>(`/articles/${slug}/favorite`, { method: "POST" });
+  return data.article;
+}
+export async function unfavoriteArticle(slug: string): Promise<Article> {
+  const data = await request<ArticleResponse>(`/articles/${slug}/favorite`, { method: "DELETE" });
+  return data.article;
+}
