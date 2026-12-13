@@ -4,6 +4,8 @@ import { useCurrentUser } from "../hooks/useCurrentUser";
 import { useDeleteArticle } from "../hooks/useDeleteArticle";
 import ConfirmModal from "./ConfirmModal";
 import { useState } from "react";
+import { articleKeys } from "../api/queryKeys";
+import { useQueryClient } from "@tanstack/react-query";
 type ArticleActionsProps = { article: Article };
 
 function ArticleActions({ article }: ArticleActionsProps) {
@@ -12,10 +14,13 @@ function ArticleActions({ article }: ArticleActionsProps) {
   const mutation = useDeleteArticle();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-
+  const queryClient = useQueryClient();
   const handleDelete = () => {
     mutation.mutate(article.slug, {
-      onSuccess: () => navigate("/articles"),
+      onSuccess: () => {
+        navigate("/articles", { replace: true });
+        queryClient.removeQueries({ queryKey: articleKeys.detail(article.slug) });
+      },
       onError: () => setIsOpen(false),
     });
   };

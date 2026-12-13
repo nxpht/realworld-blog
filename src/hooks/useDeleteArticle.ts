@@ -6,8 +6,7 @@ export function useDeleteArticle() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteArticle,
-    onSuccess: (_, slug) => {
-      queryClient.removeQueries({ queryKey: articleKeys.detail(slug) });
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: articleKeys.lists() });
     },
   });
