@@ -56,7 +56,10 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
               type="text"
               placeholder="Title"
               className="input w-full"
-              {...register("title", { required: "Title is required" })}
+              {...register("title", {
+                required: "Title is required",
+                validate: (value) => value.trim() !== "" || "Title is required",
+              })}
             />
             {errors.title && (
               <p className="text-red-500 text-sm mt-1 pl-1">{errors.title.message}</p>
@@ -67,7 +70,10 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
               type="text"
               placeholder="Short description"
               className="input w-full"
-              {...register("description", { required: "Description is required" })}
+              {...register("description", {
+                required: "Description is required",
+                validate: (value) => value.trim() !== "" || "Description is required",
+              })}
             />
             {errors.description && (
               <p className="text-red-500 text-sm mt-1 pl-1">{errors.description.message}</p>
@@ -78,7 +84,10 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
               rows={4}
               placeholder="Input your text"
               className="w-full input resize-none"
-              {...register("body", { required: "Body is required" })}
+              {...register("body", {
+                required: "Body is required",
+                validate: (value) => value.trim() !== "" || "Body is required",
+              })}
             />
             {errors.body && <p className="text-red-500 text-sm mt-1 pl-1">{errors.body.message}</p>}
           </div>
