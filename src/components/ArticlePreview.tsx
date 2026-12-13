@@ -1,7 +1,7 @@
 import type { Article } from "../api/types";
-import FavoriteIcon from "@mui/icons-material/Favorite";
 import { Link } from "react-router";
 import AuthorMeta from "./AuthorMeta";
+import FavoriteButton from "./FavoriteButton";
 
 type ArticlePreviewProps = {
   article: Article;
@@ -12,13 +12,7 @@ function ArticlePreview({ article }: ArticlePreviewProps) {
     <article className="border border-muted rounded-lg p-5 ">
       <div className="flex justify-between items-center">
         <AuthorMeta author={article.author} date={article.createdAt} variant="light" />
-        <button
-          disabled
-          className="inline-flex items-center justify-between gap-2 px-4 py-2 rounded-lg border border-brand text-sm text-brand"
-        >
-          <FavoriteIcon />
-          {article.favoritesCount}
-        </button>
+        <FavoriteButton article={article} />
       </div>
       <h2 className="title">
         <Link to={`/articles/${article.slug}`}>{article.title}</Link>

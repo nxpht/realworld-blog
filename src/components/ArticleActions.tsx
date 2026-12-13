@@ -6,6 +6,7 @@ import ConfirmModal from "./ConfirmModal";
 import { useState } from "react";
 import { articleKeys } from "../api/queryKeys";
 import { useQueryClient } from "@tanstack/react-query";
+import FavoriteButton from "./FavoriteButton";
 type ArticleActionsProps = { article: Article };
 
 function ArticleActions({ article }: ArticleActionsProps) {
@@ -49,9 +50,7 @@ function ArticleActions({ article }: ArticleActionsProps) {
       />
     </>
   ) : (
-    <button disabled className="text-white bg-brand rounded-lg text-xs p-2">
-      Favorite article
-    </button>
+    <FavoriteButton article={article} />
   );
 }
 
