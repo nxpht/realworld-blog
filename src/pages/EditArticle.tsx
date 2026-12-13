@@ -21,7 +21,7 @@ function EditArticle() {
     const updated = await mutation.mutateAsync({ slug: slug!, data });
     navigate(`/articles/${updated.slug}`);
   };
-  return <ArticleForm onSubmit={handleSubmit} defaultValues={article} />;
+  return <ArticleForm onSubmit={handleSubmit} defaultValues={article} tagsDisabled={true} />;
 }
 
 export default EditArticle;

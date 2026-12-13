@@ -11,12 +11,13 @@ type ArticleFormValues = {
 
 type ArticleFormProps = {
   defaultValues?: ArticleData;
+  tagsDisabled?: boolean;
   onSubmit: (data: ArticleData) => Promise<unknown>;
 };
 function parseTags(text: string): string[] {
   return [...new Set(text.split(/[\s,]+/).filter(Boolean))];
 }
-function ArticleForm({ defaultValues, onSubmit }: ArticleFormProps) {
+function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps) {
   const {
     register,
     handleSubmit,
@@ -37,7 +38,7 @@ function ArticleForm({ defaultValues, onSubmit }: ArticleFormProps) {
   const submit = async (values: ArticleFormValues) => {
     const { tags, ...rest } = values;
     try {
-      await onSubmit({ ...rest, tagList: parseTags(tags) });
+      await onSubmit({ ...rest, tagList: parseTags(tags ?? "") });
     } catch (error) {
       if (error instanceof ApiError) {
         setError("root", { message: error.message });
@@ -85,7 +86,8 @@ function ArticleForm({ defaultValues, onSubmit }: ArticleFormProps) {
             <input
               type="text"
               placeholder="Tags (separated by spaces)"
-              className="input w-full"
+              className="input w-full disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={tagsDisabled}
               {...register("tags")}
             />
             <ul className="flex flex-wrap gap-2 mt-2">
@@ -95,6 +97,9 @@ function ArticleForm({ defaultValues, onSubmit }: ArticleFormProps) {
                 </li>
               ))}
             </ul>
+            {tagsDisabled && (
+              <p className="text-sm text-muted mt-1 pl-1">Tags can't be changed after publishing</p>
+            )}
           </div>
 
           {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
