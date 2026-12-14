@@ -1,1 +1,1 @@
-link: https://realworld-blog-react.vercel.app/articles
+link: https://realworld-blog-react.vercel.app
