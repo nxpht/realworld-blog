@@ -32,6 +32,10 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   });
   if (!res.ok) {
     const data: { errors?: FieldErrors } | null = await res.json().catch(() => null);
+    if (res.status === 401 && token) {
+      useAuthStore.getState().logout();
+      throw new ApiError("Your session has expired. Please sign in again.", 401, data?.errors);
+    }
     throw new ApiError(getErrorMessage(res.status), res.status, data?.errors);
   }
   const text = await res.text();
