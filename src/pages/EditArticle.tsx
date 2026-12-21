@@ -4,6 +4,8 @@ import { useCurrentUser } from "../hooks/useCurrentUser";
 import { useUpdateArticle } from "../hooks/useUpdateArticle";
 import ArticleForm from "../components/ArticleForm";
 import type { ArticleData } from "../api/articles";
+import { articleKeys } from "../api/queryKeys";
+import { useQueryClient } from "@tanstack/react-query";
 
 function EditArticle() {
   const { slug } = useParams();
@@ -11,6 +13,7 @@ function EditArticle() {
   const { user, loading: userLoading } = useCurrentUser();
   const mutation = useUpdateArticle();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   if (loading || userLoading) return <p>Loading...</p>;
   if (!user) return null;
   if (!article) return <p>{error}</p>;
@@ -20,6 +23,9 @@ function EditArticle() {
   const handleSubmit = async (data: ArticleData) => {
     const updated = await mutation.mutateAsync({ slug: slug!, data });
     navigate(`/articles/${updated.slug}`);
+    if (updated.slug !== slug) {
+      queryClient.removeQueries({ queryKey: articleKeys.detail(slug!) });
+    }
   };
   return <ArticleForm onSubmit={handleSubmit} defaultValues={article} tagsDisabled={true} />;
 }

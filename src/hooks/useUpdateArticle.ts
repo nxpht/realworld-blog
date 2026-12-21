@@ -6,8 +6,7 @@ export function useUpdateArticle() {
 
   return useMutation({
     mutationFn: ({ slug, data }: { slug: string; data: ArticleData }) => updateArticle(data, slug),
-    onSuccess: (article, variables) => {
-      queryClient.removeQueries({ queryKey: articleKeys.detail(variables.slug) });
+    onSuccess: (article) => {
       queryClient.setQueryData(articleKeys.detail(article.slug), article);
       queryClient.invalidateQueries({ queryKey: articleKeys.lists() });
     },
