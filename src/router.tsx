@@ -5,6 +5,7 @@ import ArticlePage from "./pages/ArticlePage";
 import ErrorPage from "./pages/ErrorPage";
 import Signup from "./pages/Signup";
 import Signin from "./pages/Signin";
+import GuestRoute from "./components/GuestRoute";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import PrivateRoute from "./components/PrivateRoute";
@@ -29,12 +30,17 @@ const router = createBrowserRouter([
         element: <ArticlePage />,
       },
       {
-        path: "sign-up",
-        element: <Signup />,
-      },
-      {
-        path: "sign-in",
-        element: <Signin />,
+        element: <GuestRoute />,
+        children: [
+          {
+            path: "sign-up",
+            element: <Signup />,
+          },
+          {
+            path: "sign-in",
+            element: <Signin />,
+          },
+        ],
       },
       {
         element: <PrivateRoute />,
