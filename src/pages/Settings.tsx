@@ -3,7 +3,6 @@ import { useCurrentUser } from "../hooks/useCurrentUser";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useLogout } from "../hooks/useLogout";
 import { useUpdateUser } from "../hooks/useUpdateUser";
-import { useNavigate } from "react-router";
 import { ApiError } from "../api/client";
 type SettingsFormValues = {
   username: string;
@@ -39,12 +38,10 @@ function SettingsForm({ user }: SettingsFormProps) {
     },
   });
   const mutation = useUpdateUser();
-  const navigate = useNavigate();
   const onSubmit: SubmitHandler<SettingsFormValues> = (data) => {
     const { password, ...rest } = data;
     const updates = password === "" ? rest : data;
     mutation.mutate(updates, {
-      onSuccess: () => navigate("/articles"),
       onError: (error) => {
         const serverMessage = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
         if (serverMessage?.includes("users.username")) {
