@@ -1,11 +1,9 @@
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import type { Article } from "../api/types";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import { useDeleteArticle } from "../hooks/useDeleteArticle";
 import ConfirmModal from "./ConfirmModal";
 import { useState } from "react";
-import { articleKeys } from "../api/queryKeys";
-import { useQueryClient } from "@tanstack/react-query";
 import FavoriteButton from "./FavoriteButton";
 type ArticleActionsProps = { article: Article };
 
@@ -13,15 +11,9 @@ function ArticleActions({ article }: ArticleActionsProps) {
   const { user } = useCurrentUser();
   const isAuthor = article.author.username === user?.username;
   const mutation = useDeleteArticle();
-  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const queryClient = useQueryClient();
   const handleDelete = () => {
     mutation.mutate(article.slug, {
-      onSuccess: () => {
-        navigate("/articles", { replace: true });
-        queryClient.removeQueries({ queryKey: articleKeys.detail(article.slug) });
-      },
       onError: () => setIsOpen(false),
     });
   };
