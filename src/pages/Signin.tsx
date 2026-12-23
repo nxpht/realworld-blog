@@ -1,6 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { type LoginData } from "../api/auth";
-import { useNavigate } from "react-router";
 import { useLogin } from "../hooks/useLogin";
 function Signin() {
   const {
@@ -10,10 +9,8 @@ function Signin() {
     formState: { errors },
   } = useForm<LoginData>({});
   const mutation = useLogin();
-  const navigate = useNavigate();
   const onSubmit: SubmitHandler<LoginData> = (data) => {
     mutation.mutate(data, {
-      onSuccess: () => navigate("/articles"),
       onError: (error) => {
         setError("root", { message: error.message });
       },

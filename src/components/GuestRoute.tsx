@@ -1,9 +1,10 @@
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuthStore } from "../store/authStore";
 
 function GuestRoute() {
+  const location = useLocation();
   const token = useAuthStore((state) => state.token);
-  if (token) return <Navigate to="/articles" replace />;
+  if (token) return <Navigate to={location.state?.from?.pathname ?? "/articles"} replace />;
   return <Outlet />;
 }
 

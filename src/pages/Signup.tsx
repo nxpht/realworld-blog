@@ -1,7 +1,6 @@
 import { type RegisterData } from "../api/auth";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRegister } from "../hooks/useRegister";
-import { useNavigate } from "react-router";
 import { ApiError } from "../api/client";
 type FormValues = RegisterData & {
   repeatPassword: string;
@@ -16,13 +15,11 @@ function Signup() {
     formState: { errors },
   } = useForm<FormValues>({});
   const mutation = useRegister();
-  const navigate = useNavigate();
   const onSubmit: SubmitHandler<FormValues> = (data) => {
     const { username, email, password } = data;
     mutation.mutate(
       { username, email, password },
       {
-        onSuccess: () => navigate("/articles"),
         onError: (error) => {
           const serverMessage = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
           if (serverMessage?.includes("users.username")) {
