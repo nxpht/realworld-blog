@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import Container from "./Container";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import EditIcon from "@mui/icons-material/Edit";
@@ -6,6 +6,8 @@ import SettingsIcon from "@mui/icons-material/Settings";
 
 function Navbar() {
   const { user, loading } = useCurrentUser();
+  const location = useLocation();
+  const from = location.state?.from ?? location;
   return (
     <nav className="py-2 border-b border-black/10">
       <Container className="flex justify-between items-center">
@@ -43,10 +45,14 @@ function Navbar() {
           ) : (
             <>
               <li>
-                <NavLink to="/sign-in">Sign In</NavLink>
+                <NavLink to="/sign-in" state={{ from }}>
+                  Sign In
+                </NavLink>
               </li>
               <li>
-                <NavLink to="/sign-up">Sign Up</NavLink>
+                <NavLink to="/sign-up" state={{ from }}>
+                  Sign Up
+                </NavLink>
               </li>
             </>
           )}
