@@ -1,3 +1,5 @@
+import ErrorMessage from "../components/ErrorMessage";
+import Loading from "../components/Loading";
 import { Navigate, useParams } from "react-router";
 import { useArticle } from "../hooks/useArticle";
 import { useCurrentUser } from "../hooks/useCurrentUser";
@@ -10,9 +12,9 @@ function EditArticle() {
   const { article, loading, error } = useArticle(slug!);
   const { user, loading: userLoading } = useCurrentUser();
   const mutation = useUpdateArticle();
-  if (loading || userLoading) return <p>Loading...</p>;
+  if (loading || userLoading) return <Loading />;
   if (!user) return null;
-  if (!article) return <p>{error}</p>;
+  if (!article) return <ErrorMessage message={error} />;
 
   if (article.author.username !== user.username) return <Navigate to="/articles" replace />;
 

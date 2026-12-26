@@ -5,6 +5,7 @@ import { useDeleteArticle } from "../hooks/useDeleteArticle";
 import ConfirmModal from "./ConfirmModal";
 import { useState } from "react";
 import FavoriteButton from "./FavoriteButton";
+import FieldError from "./FieldError";
 type ArticleActionsProps = { article: Article };
 
 function ArticleActions({ article }: ArticleActionsProps) {
@@ -32,7 +33,7 @@ function ArticleActions({ article }: ArticleActionsProps) {
       >
         Delete
       </button>
-      {mutation.error && <p className="text-red-500 text-sm mt-1 pl-1">{mutation.error.message}</p>}
+      <FieldError message={mutation.error?.message} />
       <ConfirmModal
         open={isOpen}
         message="Are you sure you want to delete this article?"

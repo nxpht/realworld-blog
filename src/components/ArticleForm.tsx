@@ -1,7 +1,7 @@
 import { useForm, useWatch } from "react-hook-form";
 import type { ArticleData } from "../api/articles";
 import { ApiError } from "../api/client";
-
+import FieldError from "./FieldError";
 type ArticleFormValues = {
   title: string;
   description: string;
@@ -61,9 +61,8 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
                 validate: (value) => value.trim() !== "" || "Title is required",
               })}
             />
-            {errors.title && (
-              <p className="text-red-500 text-sm mt-1 pl-1">{errors.title.message}</p>
-            )}
+
+            <FieldError message={errors.title?.message} />
           </div>
           <div>
             <input
@@ -75,9 +74,7 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
                 validate: (value) => value.trim() !== "" || "Description is required",
               })}
             />
-            {errors.description && (
-              <p className="text-red-500 text-sm mt-1 pl-1">{errors.description.message}</p>
-            )}
+            <FieldError message={errors.description?.message} />
           </div>
           <div>
             <textarea
@@ -89,7 +86,7 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
                 validate: (value) => value.trim() !== "" || "Body is required",
               })}
             />
-            {errors.body && <p className="text-red-500 text-sm mt-1 pl-1">{errors.body.message}</p>}
+            <FieldError message={errors.body?.message} />
           </div>
           <div>
             <input
@@ -111,7 +108,7 @@ function ArticleForm({ defaultValues, onSubmit, tagsDisabled }: ArticleFormProps
             )}
           </div>
 
-          {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
+          <FieldError message={errors.root?.message} />
           <button
             type="submit"
             className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

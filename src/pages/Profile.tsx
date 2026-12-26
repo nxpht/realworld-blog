@@ -2,11 +2,12 @@ import { useCurrentUser } from "../hooks/useCurrentUser";
 import Container from "../components/Container";
 import { useState } from "react";
 import ArticleList from "../components/ArticleList";
+import Loading from "../components/Loading";
 function Profile() {
   const { user, loading } = useCurrentUser();
   const [tab, setTab] = useState<"author" | "favorited">("author");
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading />;
   if (!user) return null;
 
   const filters = tab === "author" ? { author: user.username } : { favorited: user.username };

@@ -2,6 +2,7 @@ import { type RegisterData } from "../api/auth";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRegister } from "../hooks/useRegister";
 import { ApiError } from "../api/client";
+import FieldError from "../components/FieldError";
 type FormValues = RegisterData & {
   repeatPassword: string;
   agreeTerms: boolean;
@@ -52,9 +53,7 @@ function Signup() {
             maxLength: { value: 20, message: "Username must be at most 20 characters" },
           })}
         />
-        {errors.username && (
-          <p className="text-red-500 text-sm mt-1 pl-1">{errors.username.message}</p>
-        )}
+        <FieldError message={errors.username?.message} />
         <input
           type="email"
           placeholder="Email address"
@@ -65,7 +64,7 @@ function Signup() {
             pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Please enter valid email" },
           })}
         />
-        {errors.email && <p className="text-red-500 text-sm mt-1 pl-1">{errors.email.message}</p>}
+        <FieldError message={errors.email?.message} />
 
         <input
           type="password"
@@ -78,9 +77,7 @@ function Signup() {
             maxLength: { value: 40, message: "Password must be at most 40 characters" },
           })}
         />
-        {errors.password && (
-          <p className="text-red-500 text-sm mt-1 pl-1">{errors.password.message}</p>
-        )}
+        <FieldError message={errors.password?.message} />
         <input
           type="password"
           placeholder="Repeat Password"
@@ -92,9 +89,7 @@ function Signup() {
               value === getValues("password") ? true : "Passwords do not match",
           })}
         />
-        {errors.repeatPassword && (
-          <p className="text-red-500 text-sm mt-1 pl-1">{errors.repeatPassword.message}</p>
-        )}
+        <FieldError message={errors.repeatPassword?.message} />
         <label className="flex items-center gap-2 text-base text-heading ">
           <input
             type="checkbox"
@@ -104,11 +99,9 @@ function Signup() {
           />
           I agree to the processing of my personal information
         </label>
-        {errors.agreeTerms && (
-          <p className="text-red-500 text-sm mt-1 pl-1">{errors.agreeTerms.message}</p>
-        )}
+        <FieldError message={errors.agreeTerms?.message} />
 
-        {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
+        <FieldError message={errors.root?.message} />
         <button
           type="submit"
           className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

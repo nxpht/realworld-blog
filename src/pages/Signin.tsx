@@ -1,6 +1,7 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { type LoginData } from "../api/auth";
 import { useLogin } from "../hooks/useLogin";
+import FieldError from "../components/FieldError";
 function Signin() {
   const {
     register,
@@ -34,7 +35,7 @@ function Signin() {
             pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Please enter valid email" },
           })}
         />
-        {errors.email && <p className="text-red-500 text-sm mt-1 pl-1">{errors.email.message}</p>}
+        <FieldError message={errors.email?.message} />
 
         <input
           type="password"
@@ -45,11 +46,9 @@ function Signin() {
             required: "Password is required",
           })}
         />
-        {errors.password && (
-          <p className="text-red-500 text-sm mt-1 pl-1">{errors.password.message}</p>
-        )}
+        <FieldError message={errors.password?.message} />
 
-        {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
+        <FieldError message={errors.root?.message} />
         <button
           type="submit"
           className="self-end mt-2 bg-brand px-6 py-2 rounded-lg text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"

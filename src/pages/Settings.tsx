@@ -4,6 +4,8 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { useLogout } from "../hooks/useLogout";
 import { useUpdateUser } from "../hooks/useUpdateUser";
 import { ApiError } from "../api/client";
+import FieldError from "../components/FieldError";
+import Loading from "../components/Loading";
 type SettingsFormValues = {
   username: string;
   email: string;
@@ -14,7 +16,7 @@ type SettingsFormValues = {
 function Settings() {
   const { user, loading } = useCurrentUser();
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <Loading />;
   if (!user) return null;
 
   return <SettingsForm user={user} />;
@@ -72,9 +74,7 @@ function SettingsForm({ user }: SettingsFormProps) {
                 maxLength: { value: 20, message: "Username must be at most 20 characters" },
               })}
             />
-            {errors.username && (
-              <p className="text-red-500 text-sm mt-1 pl-1">{errors.username.message}</p>
-            )}
+            <FieldError message={errors.username?.message} />
           </div>
 
           <div>
@@ -91,9 +91,7 @@ function SettingsForm({ user }: SettingsFormProps) {
                 },
               })}
             />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1 pl-1">{errors.email.message}</p>
-            )}
+            <FieldError message={errors.email?.message} />
           </div>
 
           <textarea
@@ -112,9 +110,7 @@ function SettingsForm({ user }: SettingsFormProps) {
                 pattern: { value: /^https?:\/\/\S+$/, message: "Please enter valid URL" },
               })}
             />
-            {errors.image && (
-              <p className="text-red-500 text-sm mt-1 pl-1">{errors.image.message}</p>
-            )}
+            <FieldError message={errors.image?.message} />
           </div>
 
           <div>
@@ -128,11 +124,9 @@ function SettingsForm({ user }: SettingsFormProps) {
                 maxLength: { value: 40, message: "Password must be at most 40 characters" },
               })}
             />
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1 pl-1">{errors.password.message}</p>
-            )}
+            <FieldError message={errors.password?.message} />
           </div>
-          {errors.root && <p className="text-red-500 text-sm mt-1 pl-1">{errors.root.message}</p>}
+          <FieldError message={errors.root?.message} />
           <button
             type="submit"
             disabled={mutation.isPending}

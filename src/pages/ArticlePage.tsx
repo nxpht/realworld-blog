@@ -1,3 +1,5 @@
+import ErrorMessage from "../components/ErrorMessage";
+import Loading from "../components/Loading";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useParams } from "react-router";
@@ -8,8 +10,8 @@ import { useArticle } from "../hooks/useArticle";
 function ArticlePage() {
   const { slug } = useParams();
   const { article, loading, error, isRefreshing } = useArticle(slug!);
-  if (loading) return <p>Loading...</p>;
-  if (!article) return <p>{error}</p>;
+  if (loading) return <Loading />;
+  if (!article) return <ErrorMessage message={error} />;
   return (
     <>
       <section className="bg-heading py-10 text-white mt-[118px]">

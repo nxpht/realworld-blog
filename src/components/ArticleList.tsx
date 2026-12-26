@@ -1,8 +1,9 @@
+import ErrorMessage from "./ErrorMessage";
 import { useState } from "react";
 import ArticlePreview from "./ArticlePreview";
 import { useArticles } from "../hooks/useArticles";
 import { ARTICLES_PER_PAGE, type ArticlesFilter } from "../api/articles";
-
+import Loading from "./Loading";
 import Pagination from "@mui/material/Pagination";
 type ArticleListProps = {
   filters?: ArticlesFilter;
@@ -14,10 +15,10 @@ function ArticleList({ filters }: ArticleListProps) {
   return (
     <>
       <div className={`flex flex-col gap-4 my-5 ${isUpdating ? "opacity-50" : ""}`}>
-        {error && <p>{error}</p>}
+        {error && <ErrorMessage message={error} />}
         {articles.length === 0 && !error && !loading && <p>No articles... yet</p>}
         {loading ? (
-          <p>Loading...</p>
+          <Loading />
         ) : (
           articles.map((article) => <ArticlePreview article={article} key={article.slug} />)
         )}
