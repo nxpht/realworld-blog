@@ -6,6 +6,7 @@ import { useUpdateUser } from "../hooks/useUpdateUser";
 import { ApiError } from "../api/client";
 import FieldError from "../components/FieldError";
 import Loading from "../components/Loading";
+import { emailRules, imageUrlRules, passwordRules, usernameRules } from "../lib/validation";
 type SettingsFormValues = {
   username: string;
   email: string;
@@ -68,11 +69,7 @@ function SettingsForm({ user }: SettingsFormProps) {
               placeholder="Username"
               className="input w-full"
               autoComplete="username"
-              {...register("username", {
-                required: "Username is required",
-                minLength: { value: 3, message: "Username must be at least 3 characters" },
-                maxLength: { value: 20, message: "Username must be at most 20 characters" },
-              })}
+              {...register("username", usernameRules)}
             />
             <FieldError message={errors.username?.message} />
           </div>
@@ -83,13 +80,7 @@ function SettingsForm({ user }: SettingsFormProps) {
               placeholder="Email address"
               className="input w-full"
               autoComplete="email"
-              {...register("email", {
-                required: "Email is required",
-                pattern: {
-                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                  message: "Please enter valid email",
-                },
-              })}
+              {...register("email", emailRules)}
             />
             <FieldError message={errors.email?.message} />
           </div>
@@ -106,9 +97,7 @@ function SettingsForm({ user }: SettingsFormProps) {
               type="url"
               placeholder="Avatar image (URL)"
               className="input w-full"
-              {...register("image", {
-                pattern: { value: /^https?:\/\/\S+$/, message: "Please enter valid URL" },
-              })}
+              {...register("image", imageUrlRules)}
             />
             <FieldError message={errors.image?.message} />
           </div>
@@ -119,10 +108,7 @@ function SettingsForm({ user }: SettingsFormProps) {
               placeholder="New password"
               className="input w-full"
               autoComplete="new-password"
-              {...register("password", {
-                minLength: { value: 6, message: "Password must be at least 6 characters" },
-                maxLength: { value: 40, message: "Password must be at most 40 characters" },
-              })}
+              {...register("password", passwordRules)}
             />
             <FieldError message={errors.password?.message} />
           </div>

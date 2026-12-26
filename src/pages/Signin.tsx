@@ -2,6 +2,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { type LoginData } from "../api/auth";
 import { useLogin } from "../hooks/useLogin";
 import FieldError from "../components/FieldError";
+import { emailRules } from "../lib/validation";
 function Signin() {
   const {
     register,
@@ -30,10 +31,7 @@ function Signin() {
           placeholder="Email address"
           className="input"
           autoComplete="email"
-          {...register("email", {
-            required: "Email is required",
-            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Please enter valid email" },
-          })}
+          {...register("email", emailRules)}
         />
         <FieldError message={errors.email?.message} />
 

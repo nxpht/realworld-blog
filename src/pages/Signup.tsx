@@ -3,6 +3,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRegister } from "../hooks/useRegister";
 import { ApiError } from "../api/client";
 import FieldError from "../components/FieldError";
+import { emailRules, passwordRules, usernameRules } from "../lib/validation";
 type FormValues = RegisterData & {
   repeatPassword: string;
   agreeTerms: boolean;
@@ -47,11 +48,7 @@ function Signup() {
           placeholder="Username"
           className="input"
           autoComplete="username"
-          {...register("username", {
-            required: "Username is required",
-            minLength: { value: 3, message: "Username must be at least 3 characters" },
-            maxLength: { value: 20, message: "Username must be at most 20 characters" },
-          })}
+          {...register("username", usernameRules)}
         />
         <FieldError message={errors.username?.message} />
         <input
@@ -59,10 +56,7 @@ function Signup() {
           placeholder="Email address"
           className="input"
           autoComplete="email"
-          {...register("email", {
-            required: "Email is required",
-            pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Please enter valid email" },
-          })}
+          {...register("email", emailRules)}
         />
         <FieldError message={errors.email?.message} />
 
@@ -71,11 +65,7 @@ function Signup() {
           placeholder="Password"
           className="input"
           autoComplete="new-password"
-          {...register("password", {
-            required: "Password is required",
-            minLength: { value: 6, message: "Password must be at least 6 characters" },
-            maxLength: { value: 40, message: "Password must be at most 40 characters" },
-          })}
+          {...register("password", { required: "Password is required", ...passwordRules })}
         />
         <FieldError message={errors.password?.message} />
         <input
