@@ -3,10 +3,10 @@ import { useCurrentUser } from "../hooks/useCurrentUser";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useLogout } from "../hooks/useLogout";
 import { useUpdateUser } from "../hooks/useUpdateUser";
-import { ApiError } from "../api/client";
 import FieldError from "../components/FieldError";
 import Loading from "../components/Loading";
 import { emailRules, imageUrlRules, passwordRules, usernameRules } from "../lib/validation";
+import { getUserFormError } from "../lib/serverErrors";
 type SettingsFormValues = {
   username: string;
   email: string;
@@ -46,14 +46,8 @@ function SettingsForm({ user }: SettingsFormProps) {
     const updates = password === "" ? rest : data;
     mutation.mutate(updates, {
       onError: (error) => {
-        const serverMessage = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
-        if (serverMessage?.includes("users.username")) {
-          setError("username", { type: "server", message: "Username is already taken" });
-        } else if (serverMessage?.includes("users.email")) {
-          setError("email", { type: "server", message: "Email is already taken" });
-        } else {
-          setError("root", { message: error.message });
-        }
+        const { field, message } = getUserFormError(error);
+        setError(field, { type: "server", message });
       },
     });
   };

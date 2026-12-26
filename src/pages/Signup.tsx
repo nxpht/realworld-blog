@@ -1,9 +1,9 @@
 import { type RegisterData } from "../api/auth";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useRegister } from "../hooks/useRegister";
-import { ApiError } from "../api/client";
 import FieldError from "../components/FieldError";
 import { emailRules, passwordRules, usernameRules } from "../lib/validation";
+import { getUserFormError } from "../lib/serverErrors";
 type FormValues = RegisterData & {
   repeatPassword: string;
   agreeTerms: boolean;
@@ -23,14 +23,8 @@ function Signup() {
       { username, email, password },
       {
         onError: (error) => {
-          const serverMessage = error instanceof ApiError ? error.errors?.body?.[0] : undefined;
-          if (serverMessage?.includes("users.username")) {
-            setError("username", { type: "server", message: "Username is already taken" });
-          } else if (serverMessage?.includes("users.email")) {
-            setError("email", { type: "server", message: "Email is already taken" });
-          } else {
-            setError("root", { message: error.message });
-          }
+          const { field, message } = getUserFormError(error);
+          setError(field, { type: "server", message });
         },
       },
     );
